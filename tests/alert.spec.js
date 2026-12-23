@@ -2,9 +2,10 @@
 
 import test from '@playwright/test'
 
-test("alert",async ({page})=>{
+test("alert",async ({browser})=>{
+    const page=await browser.newPage()
     await page.goto("https://demo.automationtesting.in/Alerts.html#google_vignette")
-
+    
     page.on("dialog",async (dialog)=>{
         // console.log(await dialog.type());
         //       console.log(await dialog.message());
